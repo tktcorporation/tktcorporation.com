@@ -8,5 +8,6 @@
 
 export { CompanyGroupCard } from "./ExperienceCard";
 export { ExperienceSection } from "./ExperienceSection";
+export { ExperienceStorySection } from "./ExperienceStorySection";
 export { ExportSection } from "./ExportSection";
 export { TechBadge } from "./TechBadge";

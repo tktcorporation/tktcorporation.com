@@ -12,7 +12,6 @@
 import { Route, Routes } from "react-router-dom";
 
 import { PageMetadata } from "./components/PageMetadata";
-import Career from "./pages/Career";
 import Home from "./pages/Home";
 import Resume from "./pages/Resume";
 import {
@@ -29,7 +28,6 @@ function App() {
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/resume" element={<Resume />} />
-        <Route path="/career" element={<Career />} />
         <Route path="/technologies" element={<Technologies />} />
         {/* Export routes for AI-friendly access */}
         <Route path="/resume.md" element={<ResumeMarkdownExport />} />

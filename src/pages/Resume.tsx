@@ -11,7 +11,6 @@
  * - ボーダーは構造上必須の箇所のみ（ナビの下線のみ残す）
  */
 
-import { ArrowRight, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 
 import { CopyResumeButton } from "@/components/CopyResumeButton";
@@ -35,15 +34,6 @@ function Resume() {
           >
             Home
           </Link>
-          <div className="flex items-center gap-4 text-sm">
-            <Link
-              to="/career"
-              className="inline-flex items-center gap-1.5 text-stone-500 transition-colors duration-200 hover:text-blue-600"
-            >
-              <Compass className="h-4 w-4" />
-              Career
-            </Link>
-          </div>
         </div>
       </nav>
 
@@ -57,33 +47,6 @@ function Resume() {
           </div>
           <WavyUnderline className="text-blue-400" />
         </header>
-
-        {/* Career Progression への導線カード */}
-        <aside
-          className="mb-10 rounded-lg border border-stone-200 bg-stone-50/50 p-4 transition-colors duration-200 hover:border-stone-300 md:p-5"
-          aria-label="Career progression link"
-        >
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <span className="text-[11px] font-semibold tracking-wider text-blue-600 uppercase">
-                Story &amp; Progression
-              </span>
-              <h2 className="text-sm font-bold text-stone-900 md:text-base">
-                Career Progression（役割と責任の変遷）
-              </h2>
-              <p className="mt-0.5 text-xs text-stone-500 md:text-sm">
-                エンジニアからPdM・プレイングマネージャーへのステップアップと各施策のストーリー
-              </p>
-            </div>
-            <Link
-              to="/career"
-              className="inline-flex shrink-0 items-center gap-1.5 text-xs font-medium text-blue-600 transition-colors duration-200 hover:text-blue-700 sm:text-sm"
-            >
-              詳細を見る
-              <ArrowRight className="h-4 w-4" />
-            </Link>
-          </div>
-        </aside>
 
         <ExperienceSection
           companyGroups={companyGroups}

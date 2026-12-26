@@ -22,14 +22,6 @@ export const SEARCH_PAGES = [
     locale: "ja_JP",
   },
   {
-    path: "/career/",
-    title: "Career - tkt | Role Progression & Work History",
-    description:
-      "tktのキャリア変遷。LAPRAS株式会社におけるエンジニアからPdM・プレイングマネージャーへの役割拡大の軌跡と各フェーズでの取り組みを紹介しています。",
-    language: "ja",
-    locale: "ja_JP",
-  },
-  {
     path: "/technologies/",
     title: "Activities - tkt | Development, Articles and Events",
     description:
