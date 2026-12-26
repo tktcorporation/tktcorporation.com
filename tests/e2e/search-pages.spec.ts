@@ -10,6 +10,7 @@ import { test, expect } from "./fixtures";
 for (const route of [
   { path: "/", heading: "tktcorporation", text: "Web Application Developer" },
   { path: "/resume/", heading: "Resume", text: "Professional Experience" },
+  { path: "/career/", heading: "Career", text: "Career Progression" },
   { path: "/technologies/", heading: "Activities", text: "Activity Overview" },
 ]) {
   test(`${route.path} は JavaScript なしで本文と固有のメタデータを配信する`, async ({
@@ -55,6 +56,7 @@ test("サイトマップは静的ページを列挙し robots.txt から発見�
   expect(sitemap.status()).toBe(200);
   const xml = await sitemap.text();
   expect(xml).toContain("https://tktcorporation.com/resume/");
+  expect(xml).toContain("https://tktcorporation.com/career/");
   expect(xml).toContain("https://tktcorporation.com/technologies/");
   expect(xml).not.toContain("resume.md");
 });

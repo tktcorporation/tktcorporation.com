@@ -4,6 +4,7 @@ import { expect, test } from "./fixtures";
 const pages = [
   { path: "/", name: "Home" },
   { path: "/resume", name: "Resume" },
+  { path: "/career", name: "Career" },
   { path: "/technologies", name: "Technologies" },
 ];
 
@@ -143,6 +144,7 @@ test.describe("Page Navigation", () => {
     // 各ページへのナビゲーションをテスト
     const links = [
       { selector: 'a[href="/resume"]', expectedPath: "/resume" },
+      { selector: 'a[href="/career"]', expectedPath: "/career" },
       { selector: 'a[href="/technologies"]', expectedPath: "/technologies" },
     ];
 

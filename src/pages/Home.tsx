@@ -49,6 +49,15 @@ function Home() {
               </li>
               <li>
                 <Link
+                  to="/career"
+                  className="group flex items-center gap-2 text-stone-700 transition-colors duration-200 hover:text-blue-600"
+                >
+                  <HandArrow className="text-stone-300 transition-colors duration-200 group-hover:text-blue-400" />
+                  <span className="text-base">Career</span>
+                </Link>
+              </li>
+              <li>
+                <Link
                   to="/technologies"
                   className="group flex items-center gap-2 text-stone-700 transition-colors duration-200 hover:text-blue-600"
                 >
