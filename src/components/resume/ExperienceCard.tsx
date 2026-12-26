@@ -14,6 +14,7 @@
 import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 
+import { getStoriesForExperience } from "@/data/experienceStories";
 import type {
   CompanyGroup,
   DateFormatter,
@@ -26,6 +27,7 @@ import {
   getDisplayPositionName,
 } from "@/types/experience";
 
+import { ExperienceStorySection } from "./ExperienceStorySection";
 import { TechBadge } from "./TechBadge";
 
 export interface CompanyGroupCardProps {
@@ -119,7 +121,8 @@ function RoleEntry({
   formatDescription,
 }: RoleEntryProps) {
   const [expanded, setExpanded] = useState(false);
-  const hasDetails = Boolean(exp.description?.trim());
+  const stories = getStoriesForExperience(exp.id);
+  const hasDetails = Boolean(exp.description?.trim()) || stories.length > 0;
   const panelId = `role-details-${exp.id}`;
 
   return (
@@ -146,14 +149,19 @@ function RoleEntry({
 
           {expanded && (
             <div id={panelId} className="mt-1.5">
-              <div className="mb-1.5 flex flex-wrap gap-1">
-                {extractTechTags(exp.description).map((tech) => (
-                  <TechBadge key={tech} name={tech} />
-                ))}
-              </div>
-              <div className="space-y-1 text-xs leading-relaxed text-stone-500 md:text-sm">
-                {formatDescription(exp.description)}
-              </div>
+              {Boolean(exp.description?.trim()) && (
+                <>
+                  <div className="mb-1.5 flex flex-wrap gap-1">
+                    {extractTechTags(exp.description).map((tech) => (
+                      <TechBadge key={tech} name={tech} />
+                    ))}
+                  </div>
+                  <div className="space-y-1 text-xs leading-relaxed text-stone-500 md:text-sm">
+                    {formatDescription(exp.description)}
+                  </div>
+                </>
+              )}
+              <ExperienceStorySection stories={stories} experienceId={exp.id} />
             </div>
           )}
         </div>
